@@ -1,6 +1,6 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "usambara-digital/patanisha",
+    "name": "zerulia/patanisha",
     "type": "project",
     "description": "Mobile money reconciliation engine",
     "keywords": [
