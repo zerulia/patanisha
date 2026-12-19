@@ -39,6 +39,10 @@ final class ReferenceRule implements Rule
         if ($payment->amount > $balance) {
             return Decision::review(self::NAME, [$number], "Paid {$paid}, but only {$owed} is owed on {$number}.");
         }
+        $phoneOwner = $ledger->customerFor($payment->phone);
+        if (! $samePayer && $phoneOwner !== null) {
+            return Decision::review(self::NAME, [$number], "The reference names {$number}, but the phone belongs to {$phoneOwner}, not {$invoice->customer}.");
+        }
         if ($payment->amount === $balance) {
             return Decision::matched(self::NAME, $number, "The reference names {$number} and the amount is exactly what is owed.");
         }

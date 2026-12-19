@@ -60,6 +60,16 @@ class ReconcilerTest extends TestCase
         $this->assertSame(Status::Review, $decisions['C']->status);
     }
 
+    public function test_invoice_of_another_known_customer_goes_to_review(): void
+    {
+        $asha = $this->invoice('INV1', '450000');
+        $juma = new Invoice('INV2', 'Juma Store', [self::STRANGER], Money::parse('450000'), new DateTimeImmutable('2026-01-01'));
+
+        $decision = $this->decide($this->payment('450000', 'INV1', self::STRANGER), $asha, $juma);
+
+        $this->assertSame([Status::Review, ['INV1']], [$decision->status, $decision->candidates]);
+    }
+
     public function test_overpayment_goes_to_review(): void
     {
         $this->assertSame(Status::Review, $this->decide($this->payment('500000', 'INV1'), $this->invoice('INV1', '450000'))->status);

@@ -28,7 +28,7 @@ Early and under active development. Not ready for real accounts.
 **Known limitations**
 
 - The statement columns and date format are assumed and have **not** been checked against a real M-Pesa export. They are constants in `MpesaCsvImporter`.
-- If a payer mistypes an invoice number and hits another customer's invoice with the same balance, it is matched wrongly.
+- The phone and amount rule can pick the wrong invoice when a payment happens to equal another open invoice of the same customer.
 - A payment covering several invoices always goes to review.
 - A deducted fee looks like a part payment, so a small balance stays open.
 - Reversals are not handled.
@@ -64,9 +64,9 @@ Each rule runs over all payments before the next one starts. A payment that name
 |---|---|---|
 | 1 | 100.0% | 76.6% |
 | 2 | 100.0% | 77.2% |
-| 3 | 99.5% | 75.8% |
+| 3 | 100.0% | 76.0% |
 
-These numbers describe the generated data only. The mix of scenarios is a guess, so real results will differ. Both errors in seed 3 come from the mistyped invoice case above.
+These numbers describe the generated data only. The mix of scenarios is a guess, so real results will differ. Some other seeds still produce wrong matches: 5 in 5,000 payments across seeds 1 to 10.
 
 ```bash
 php artisan patanisha:generate --seed=3
@@ -126,7 +126,7 @@ php artisan test
 
 ## Roadmap
 
-1. Detect when the paying phone belongs to a different customer than the named invoice
+1. Reduce wrong matches from the phone and amount rule
 2. Match one payment to several invoices
 3. Recognise deducted fees
 4. Handle reversals

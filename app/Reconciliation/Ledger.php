@@ -45,6 +45,18 @@ final class Ledger
         $this->balances[$number] -= $amount;
     }
 
+/** The customer this phone belongs to, or null if nobody on record uses it. */
+    public function customerFor(?string $phone): ?string
+    {
+        foreach ($this->invoices as $invoice) {
+            if ($phone !== null && in_array($phone, $invoice->phones, true)) {
+                return $invoice->customer;
+            }
+        }
+
+        return null;
+    }
+
     /**
      * Unpaid invoices of the customer who owns the paying phone, issued by the payment date.
      *
